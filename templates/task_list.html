@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2> Task list</h2>
+    <table border="1">
+        <tr>
+            <th>Id</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Completed</th>
+            <th>created</th>
+        
+        </tr>
+        {%for emp in tasks%}
+        <tr>
+            <td>{{emp.id}}</td>
+            <td>{{emp.title}}</td>
+            <td>{{emp.description}}</td>
+            <td>{{emp.completed}}</td>
+            <td>{{emp.created}}</td>
+          
+
+        </tr>
+        {%endfor%}
+    </table>
+</body>
+</html>

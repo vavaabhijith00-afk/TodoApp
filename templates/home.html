@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center mt-5">
+    <h1 class="display-4 text-primary mb-3">Welcome to ToDo App</h1>
+    <p class="lead mb-4 text-secondary">
+        Manage your tasks effectively with authentication and a simple, intuitive UI.
+    </p>
+    <p class="fs-5 text-muted mb-4">
+        Organize your day, set priorities, and never miss an important task again. 
+        Our app is designed to help you stay productive and focused.
+    </p>
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'task_list' %}" class="btn btn-primary btn-lg mx-2 mb-2">View My Tasks</a>
+        <a href="{% url 'logout' %}" class="btn btn-danger btn-lg mx-2 mb-2">Logout</a>
+    {% else %}
+        <a href="{% url 'login' %}" class="btn btn-success btn-lg mx-2 mb-2">Login</a>
+        <a href="{% url 'signup' %}" class="btn btn-warning btn-lg mx-2 mb-2">Signup</a>
+    {% endif %}
+
+    <p class="mt-4 text-muted">
+        Join thousands of users who manage their tasks effortlessly. Your productivity starts here!
+    </p>
+</div>
+{% endblock %}
